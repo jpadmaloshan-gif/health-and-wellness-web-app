@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HealthMate — Personalized Health Tips</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+      body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --card: #fff;
+      --text: #222;
+      --accent: #00bfa6;
+      --muted: #666;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f0f0f;
+      --card: #1b1b1b;
+      --text: #eaeaea;
+      --accent: #00e5c0;
+      --muted: #aaa;
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: var(--card);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand .logo {
+      width: 42px;
+      height: 42px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--text);
+      margin-left: 20px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav a:hover { color: var(--accent); }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+    .btn:hover { background: #00997d; }
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    input, select {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      outline: none;
+      background: var(--bg);
+      color: var(--text);
+      transition: border 0.3s;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      padding: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      main { padding: 20px; }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+
+<body data-theme="light">
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">HM</div>
+      <h1>HealthMate</h1>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="chatbot.html">Chatbot</a>
+      <a href="reminder.html">Reminders</a>
+      <a href="profile.html">Profile</a>
+      <button id="themeToggle" class="btn ghost">Dark</button>
+    </nav>
+  </header>
+
+  <main>
+    <h2>🏋️ Personalized Health Suggestions</h2>
+    <p class="muted">Enter your basic details and get an AI-generated health plan.</p>
+
+    <div class="form-grid">
+      <input id="htName" placeholder="Name" />
+      <input id="htAge" type="number" placeholder="Age" />
+      <select id="htGoal">
+        <option value="maintain">Maintain Weight</option>
+        <option value="lose">Lose Weight</option>
+        <option value="gain">Gain Weight</option>
+      </select>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" id="btnGeneratePlan">Generate Plan</button>
+        <button class="btn ghost" id="btnSavePlan">Save to Profile</button>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:25px">
+      <div class="card">
+        <h3>🥗 Diet Plan</h3>
+        <div id="dietPlan" class="muted">No data yet — click "Generate Plan" above.</div>
+      </div>
+
+      <div class="card">
+        <h3>💪 Fitness Plan</h3>
+        <div id="fitnessPlan" class="muted">No data yet — click "Generate Plan" above.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2025 HealthMate — AI Wellness Dashboard (Demo)</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

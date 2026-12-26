@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HealthMate — Smart Reminders</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    
+    body {
+      background: linear-gradient(135deg, #f0faff, #e6f3ff);
+      font-family: "Poppins", sans-serif;
+    }
+
+    .card {
+      animation: fadeIn 0.8s ease-in-out;
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      color: #007bff;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 1.8em;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      padding: 10px 12px;
+      border: 2px solid #cce0ff;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+      transition: 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 6px rgba(0,123,255,0.3);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #007bff, #00bcd4);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .reminder-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: #f9fcff;
+      border: 1px solid #cce0ff;
+      border-radius: 10px;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .reminder-card:hover {
+      background: #e9f4ff;
+    }
+
+    .reminder-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .reminder-type {
+      font-weight: 600;
+      color: #007bff;
+    }
+
+    .reminder-time {
+      color: #666;
+      font-size: 0.9em;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: #ff4d4d;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .delete-btn:hover {
+      transform: scale(1.2);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @media (max-width: 600px) {
+      h2 { font-size: 1.5em; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body data-theme="light">
+  <div class="container">
+  
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo">HM</div>
+        <div><h1>HealthMate</h1><div class="muted">AI Health Advisor</div></div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="chatbot.html">Chatbot</a>
+        <a href="healthtips.html">Health Tips</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </header>
+
+  
+    <main class="container">
+      <section class="card">
+        <h2>Smart Health Reminders</h2>
+        <p class="muted" style="text-align:center;margin-bottom:18px;">Set medication, hydration, meal, or sleep reminders easily.</p>
+
+        <div class="form-grid">
+          <select id="remType">
+            <option>Medication</option>
+            <option>Water</option>
+            <option>Meal</option>
+            <option>Sleep</option>
+          </select>
+          <input id="remText" placeholder="Reminder text..." />
+          <input id="remTime" type="datetime-local" />
+          <button class="btn" id="btnAddReminder">Add Reminder</button>
+        </div>
+
+        <div id="remindersContainer" style="margin-top:20px;"></div>
+      </section>
+    </main>
+
+    <footer class="card muted" style="text-align:center;margin-top:24px">
+      © HealthMate 2025 — Smart Wellness Assistant
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

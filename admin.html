@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HealthMate — Admin Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to bottom right, #d2ebf5, #ffffff);
+      color: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    .login-container {
+      background: #fff;
+      padding: 40px 35px;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      animation: fadeIn 0.8s ease;
+    }
+
+    .logo {
+      width: 55px;
+      height: 55px;
+      background: #0a6fae;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.3em;
+      margin: 0 auto 15px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0a6fae;
+      margin-bottom: 10px;
+    }
+    p {
+      text-align: center;
+      color: #777;
+      margin-bottom: 25px;
+      font-size: 0.95em;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 40px 12px 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1em;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    input:focus {
+      border-color: #0a6fae;
+    }
+
+    .show-pass {
+      position: absolute;
+      top: 36px;
+      right: 12px;
+      cursor: pointer;
+      color: #666;
+      font-size: 1.1em;
+    }
+
+    .btn {
+      width: 100%;
+      background: #0a6fae;
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      padding: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #095f96;
+    }
+
+    .error {
+      color: #c0392b;
+      text-align: center;
+      font-size: 0.9em;
+      margin-top: 10px;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8em;
+      color: #777;
+      margin-top: 20px;
+    }
+
+       @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    [data-theme="dark"] {
+      background: #121212;
+      color: #eaeaea;
+    }
+    [data-theme="dark"] .login-container {
+      background: #1c1c1c;
+      color: #eaeaea;
+    }
+    [data-theme="dark"] input {
+      background: #222;
+      color: #eee;
+      border-color: #444;
+    }
+  </style>
+</head>
+
+<body data-theme="light">
+  <div class="login-container">
+    <div class="logo">HM</div>
+    <h2>Admin Login</h2>
+    <p>Authorized access only</p>
+
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="adminUser" placeholder="Enter admin username">
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="adminPass" placeholder="Enter password">
+      <span class="show-pass" id="togglePass">👁️</span>
+    </div>
+
+    <button class="btn" id="loginBtn">Login</button>
+    <div class="error" id="errorMsg">Invalid credentials. Try again.</div>
+
+    <footer>© 2025 HealthMate — Secure Login</footer>
+  </div>
+
+  <script>
+    const loginBtn = document.getElementById("loginBtn");
+    const errorMsg = document.getElementById("errorMsg");
+    const togglePass = document.getElementById("togglePass");
+    const passInput = document.getElementById("adminPass");
+
+   
+    togglePass.addEventListener("click", () => {
+      const type = passInput.getAttribute("type") === "password" ? "text" : "password";
+      passInput.setAttribute("type", type);
+      togglePass.textContent = type === "password" ? "👁️" : "🙈";
+    });
+
+   
+    // Default Credentials: username = admin, password = 0000
+    loginBtn.addEventListener("click", () => {
+      const user = document.getElementById("adminUser").value.trim();
+      const pass = document.getElementById("adminPass").value.trim();
+
+      if (user === "admin" && pass === "0000") {
+        localStorage.setItem("isAdmin", "true");
+        window.location.href = "admin.html";
+      } else {
+        errorMsg.style.display = "block";
+      }
+    });
+
+
+  </script>
+</body>
+</html>

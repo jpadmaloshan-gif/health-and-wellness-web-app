@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthMate — AI Health Chatbot</title>
+<style>
+:root{
+--bg:#f9fdff;--panel-bg:#f3fbff;--text:#123;--accent:#0a6fae;--accent-light:#2da8ff;
+--bubble-user:linear-gradient(180deg,#0a6fae,#0a73b7);--bubble-bot:#fff;--border:#e6f1f8;
+}
+[data-theme="dark"]{
+--bg:#0f1a22;--panel-bg:#15202b;--text:#e9f1f6;
+--accent:#3db8ff;--accent-light:#56c9ff;
+--bubble-user:linear-gradient(180deg,#3db8ff,#269de1);--bubble-bot:#1f2a36;--border:#2c3a47;
+}
+*{box-sizing:border-box;margin:0;padding:0;}html,body{height:100%;}
+body{
+  font-family:"Poppins",sans-serif;
+  background:var(--bg);color:var(--text);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:0;-webkit-font-smoothing:antialiased;
+}
+.site-header{
+  width:100%;
+  background:linear-gradient(90deg,var(--accent),var(--accent-light));
+  color:#fff;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 40px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.1);position:sticky;top:0;z-index:1000;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand .logo{
+  width:42px;height:42px;background:#fff;color:var(--accent);border-radius:10px;
+  font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.brand h1{font-size:1.3rem;color:#fff;font-weight:600;}
+.nav{display:flex;align-items:center;gap:25px;}
+.nav a{
+  text-decoration:none;color:#fff;font-weight:500;position:relative;transition:color 0.3s;
+}
+.nav a::after{
+  content:"";position:absolute;width:0;height:2px;bottom:-4px;left:0;
+  background:#fff;transition:width 0.3s;
+}
+.nav a:hover::after{width:100%;}
+.nav a:hover{color:#f0faff;}
+.btn.ghost{
+  background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.4);
+  border-radius:8px;padding:6px 12px;cursor:pointer;transition:all 0.3s;
+}
+.btn.ghost:hover{background: rgba(255,255,255,0.15);}
+.app{
+  width:100%;max-width:1100px;background:var(--bubble-bot);border-radius:14px;
+  box-shadow:0 18px 40px rgba(12,40,80,0.08);overflow:hidden;
+  display:grid;grid-template-columns:380px 1fr;min-height:640px;
+  border:1px solid var(--border);margin-top:30px;
+}
+.panel{
+  padding:18px;border-right:1px solid var(--border);background:var(--panel-bg);
+}
+.panel h1{font-size:18px;color:var(--accent);margin-bottom:4px;}
+.muted{color:#6d7a87;font-size:13px;}
+.section{margin-top:18px;}
+h3{font-size:14px;color:var(--accent);margin-bottom:10px;}
+input, select, textarea, button{
+  border-radius:8px;font-size:13px;padding:10px 12px;border:1px solid var(--border);
+  background:var(--bubble-bot);color:var(--text);
+}
+.btn{background:var(--accent);color:#fff;border:none;cursor:pointer;font-weight:600;}
+.btn.small{font-size:12px;padding:8px 10px;}
+.chat-area{display:flex;flex-direction:column;height:100%;}
+.chat-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 20px;border-bottom:1px solid var(--border);background:var(--panel-bg);
+  font-size:14px;
+}
+.chat-header small{color:#6d7a87;font-size:11px;}
+.chat-main{padding:18px;flex:1;overflow:auto;background: var(--bg);}
+.bubbles{display:flex;flex-direction:column;gap:12px;}
+.bubble{
+  padding:12px 14px;border-radius:14px;max-width:78%;line-height:1.4;font-size:13px;
+}
+.bubble.user{align-self:flex-end;background:var(--bubble-user);color:white;}
+.bubble.bot{
+  align-self:flex-start;background:var(--bubble-bot);color:var(--text);
+  border:1px solid var(--border);
+}
+.chat-compose{
+  padding:12px 18px;border-top:1px solid var(--border);
+  display:flex;gap:8px;background:var(--panel-bg);
+}
+.chat-compose input{flex:1;}
+.divider{height:1px;background:var(--border);margin:12px 0;}
+footer{text-align:center;font-size:12px;color:#789;margin-top:16px;}
+@media(max-width:768px){
+  .nav{display:none;}
+  .site-header{flex-direction:column;align-items:flex-start;gap:10px;padding:10px 16px;}
+  .app{grid-template-columns:1fr;max-width:100%;margin-top:16px;border-radius:0;}
+  .panel{border-right:none;border-bottom:1px solid var(--border);}
+}
+</style>
+</head>
+<body data-theme="light">
+
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">HM</div>
+    <h1>HealthMate</h1>
+  </div>
+  <nav class="nav">
+    <a href="#">Home</a>
+    <a href="#chat">Chatbot</a>
+    <button id="themeBtn" class="btn ghost">Switch to Dark Theme</button>
+  </nav>
+</header>
+
+<div class="app">
+  <aside class="panel">
+    <div class="logo" style="margin-bottom:6px;">HM</div>
+    <h1>HealthMate</h1>
+    <div class="muted">AI Health Assistant · For general tips only, not a doctor.</div>
+
+    <div class="section">
+      <h3>Voice Settings</h3>
+      <label for="voiceType">Voice Type:</label>
+      <select id="voiceType">
+        <option value="female">Female</option>
+        <option value="male">Male</option>
+      </select>
+      <button id="toggleTTS" class="btn small" style="margin-top:8px;">Speak: ON</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <h3>Chat Controls</h3>
+      <button id="clearChat" class="btn small">Clear Chat</button>
+      <p class="muted" style="margin-top:8px;font-size:11px;">
+        This chatbot shares simple wellness information.  
+        Always visit a real doctor for diagnosis or emergencies.
+      </p>
+    </div>
+
+    <footer>© 2025 HealthMate</footer>
+  </aside>
+
+  <section class="chat-area" id="chat">
+    <div class="chat-header">
+      <div><strong>💬 HealthMate Chatbot</strong></div>
+      <small>AI </small>
+    </div>
+    <div class="chat-main" id="chatMain">
+      <div class="bubbles" id="chatBubbles">
+        <div class="bubble bot">
+          👋 Hi! I'm your HealthMate assistant.  
+          You can ask about exercise, diet, sleep, hydration, stress, or basic wellness tips.  
+          I cannot diagnose diseases or replace a doctor.
+        </div>
+      </div>
+    </div>
+    <div class="chat-compose">
+      <input id="chatInput" type="text" placeholder="Ask your health question (e.g., How can I sleep better?)">
+      <button id="btnSend" class="btn">Send</button>
+    </div>
+  </section>
+</div>
+
+<script>
+
+const bubbles = document.getElementById('chatBubbles');
+const chatInput = document.getElementById('chatInput');
+const btnSend = document.getElementById('btnSend');
+const voiceTypeSelect = document.getElementById('voiceType');
+const toggleTTSBtn = document.getElementById('toggleTTS');
+const themeBtn = document.getElementById('themeBtn');
+const clearChatBtn = document.getElementById('clearChat');
+const chatMain = document.getElementById('chatMain');
+
+
+let ttsEnabled = true;
+let theme = localStorage.getItem('hm_theme') || 'light';
+let voiceType = localStorage.getItem('voiceType') || 'female';
+document.body.dataset.theme = theme;
+voiceTypeSelect.value = voiceType;
+updateThemeButton();
+
+
+const OPENAI_API_KEY = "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"; 
+
+
+function updateThemeButton(){
+  themeBtn.textContent = document.body.dataset.theme === 'light'
+    ? 'Switch to Dark Theme'
+    : 'Switch to Light Theme';
+}
+themeBtn.onclick = () => {
+  const nextTheme = document.body.dataset.theme === 'light' ? 'dark' : 'light';
+  document.body.dataset.theme = nextTheme;
+  localStorage.setItem('hm_theme', nextTheme);
+  updateThemeButton();
+};
+
+voiceTypeSelect.onchange = () => {
+  voiceType = voiceTypeSelect.value;
+  localStorage.setItem('voiceType', voiceType);
+};
+
+toggleTTSBtn.onclick = () => {
+  ttsEnabled = !ttsEnabled;
+  toggleTTSBtn.textContent = 'Speak: ' + (ttsEnabled ? 'ON' : 'OFF');
+};
+
+function speakText(text){
+  if(!ttsEnabled || !("speechSynthesis" in window)) return;
+  const utter = new SpeechSynthesisUtterance(text);
+  const voices = speechSynthesis.getVoices();
+  let selectedVoice;
+  if(voiceType === 'female'){
+    selectedVoice = voices.find(v => /female|woman|Zira|Jenny/i.test(v.name));
+  }else{
+    selectedVoice = voices.find(v => /male|man|Guy|David/i.test(v.name));
+  }
+  if(selectedVoice) utter.voice = selectedVoice;
+  utter.rate = 1; utter.pitch = 1;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utter);
+}
+
+
+function scrollChatBottom(){
+  chatMain.scrollTop = chatMain.scrollHeight;
+}
+function addBubble(text, sender = 'bot'){
+  const div = document.createElement('div');
+  div.className = `bubble ${sender}`;
+  div.textContent = text;
+  bubbles.appendChild(div);
+  scrollChatBottom();
+  if(sender === 'bot') speakText(text);
+}
+
+
+clearChatBtn.onclick = () => {
+  bubbles.innerHTML = '';
+  addBubble('🧹 Chat cleared. You can ask me again about exercise, food, sleep, water, or stress.', 'bot');
+};
+
+
+function getFallbackResponse(msg){
+  msg = msg.toLowerCase();
+
+ 
+  if(msg.includes("hi") || msg.includes("hello") || msg.includes("hey"))
+    return "Hello! How can I assist you with your health today? You can ask about exercise, food, sleep, hydration, or stress.";
+
+ 
+  if(msg.includes("exercise") || msg.includes("workout") || msg.includes("fitness") || msg.includes("gym"))
+    return "Regular exercise is important for your heart, muscles, and mood. Aim for at least 30 minutes of moderate activity on most days, like brisk walking, cycling, or light sports.";
+
+ 
+  if(msg.includes("diet") || msg.includes("food") || msg.includes("nutrition") || msg.includes("meal"))
+    return "Try to eat balanced meals with vegetables, fruits, whole grains, and some protein. Limit sugary drinks, very oily food, and packaged snacks when you can.";
+
+ 
+  if(msg.includes("sleep") || msg.includes("insomnia") || msg.includes("rest"))
+    return "Most adults need about 7–8 hours of sleep. Keep a regular sleeping time, avoid heavy screens right before bed, and keep your room dark and quiet for better rest.";
+
+
+  if(msg.includes("water") || msg.includes("drink") || msg.includes("hydrate"))
+    return "Many people do well with about 6–8 glasses of water daily, but it depends on weather and activity. Drink regularly through the day, not only when you feel very thirsty.";
+
+  if(msg.includes("stress") || msg.includes("anxiety") || msg.includes("depression") || msg.includes("mental"))
+    return "For stress, short breaks, deep breathing, light exercise, and talking with trusted people can help. If you feel low or anxious for many days, please talk with a counselor or doctor.";
+
+
+  if(msg.includes("weight") || msg.includes("lose weight") || msg.includes("gain weight"))
+    return "Healthy weight management usually means a mix of balanced food, regular movement, and enough sleep. Crash diets or extreme workouts can be unsafe. A doctor or nutritionist can guide you personally.";
+
+
+  if(msg.includes("cold") || msg.includes("cough") || msg.includes("headache"))
+    return "For mild cold or headache, rest, warm fluids, and light food can help. But if symptoms are strong, long-lasting, or worrying, please see a doctor instead of relying only on home remedies.";
+
+  if(msg.includes("health tips") || msg.includes("wellness") || msg.includes("advice"))
+    return "Some basics: move your body daily, eat colourful and simple food, sleep well, drink enough water, and manage stress through breathing or hobbies.";
+
+  
+  return "🤖 I can share only general health and wellness tips, not medical diagnosis. Try asking about exercise, food, sleep, water, stress, or simple home care.";
+}
+
+
+async function callOpenAI(prompt){
+  
+  if(!OPENAI_API_KEY || OPENAI_API_KEY.includes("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")){
+    return { ok:false, text:getFallbackResponse(prompt) };
+  }
+
+  try{
+    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer " + OPENAI_API_KEY
+      },
+      body:JSON.stringify({
+        model:"gpt-4o-mini",
+        messages:[
+          {
+            role:"system",
+            content:
+              "You are HealthMate, a friendly health information assistant. " +
+              "You give only simple, safe wellness tips about lifestyle, diet, exercise, sleep, hydration, and stress. " +
+              "You MUST NOT diagnose any disease, must not prescribe medicines, and should not list exact doses. " +
+              "For anything serious, worrying, or unclear, you clearly advise the user to visit a real doctor or emergency service."
+          },
+          { role:"user", content:prompt }
+        ],
+        temperature:0.45,
+        max_tokens:320
+      })
+    });
+
+    if(!res.ok){
+      console.warn("OpenAI error:", res.status, await res.text());
+      return { ok:false, text:getFallbackResponse(prompt) };
+    }
+
+    const data = await res.json();
+    const reply = data.choices?.[0]?.message?.content?.trim();
+    if(!reply) return { ok:false, text:getFallbackResponse(prompt) };
+    return { ok:true, text:reply };
+  }catch(err){
+    console.error("OpenAI call failed:", err);
+    return { ok:false, text:getFallbackResponse(prompt) };
+  }
+}
+
+btnSend.onclick = sendMessage;
+chatInput.addEventListener('keypress', e => {
+  if(e.key === 'Enter') sendMessage();
+});
+
+async function sendMessage(){
+  const msg = chatInput.value.trim();
+  if(!msg) return;
+  addBubble(msg, 'user');
+  chatInput.value = '';
+
+
+  const thinking = document.createElement('div');
+  thinking.className = 'bubble bot';
+  thinking.textContent = '⌛ Thinking...';
+  bubbles.appendChild(thinking);
+  scrollChatBottom();
+
+  const { text } = await callOpenAI(msg);
+
+
+  thinking.textContent = text;
+  speakText(text);
+}
+
+
+if("speechSynthesis" in window){
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+</script>
+</body>
+</html>
